@@ -6,25 +6,51 @@
   <title>Vietnam Trip 2027 | Da Nang • Hanoi • Sapa</title>
   <style>
     :root {
-      --bg: #f6f7f9;
-      --surface: #ffffff;
-      --text: #18181b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --accent: #0f766e;
-      --accent-soft: #ccfbf1;
-      --vj-red: #e11d48;
-      --ceb-blue: #0284c7;
+      --bg: #fffaf0;
+      --surface: rgba(255, 255, 255, 0.96);
+      --text: #1f1a17;
+      --muted: #6b5e58;
+      --border: #f0dfc4;
+      --accent: #b91c1c;        /* Vietnam Red */
+      --accent-dark: #991b1b;
+      --accent-soft: #fef3c7;   /* Soft Gold/Yellow */
+      --gold: #f59e0b;
+      --gold-dark: #b45309;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 4rem; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 4rem;
+      position: relative;
+      min-height: 100vh;
+    }
 
-    /* Top Bar */
+    /* Subtle Vietnam Flag Watermark sa likod */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at center, rgba(255, 205, 0, 0.12) 0%, transparent 60%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 600'%3E%3Crect width='900' height='600' fill='%23DA251D'/%3E%3Cpolygon fill='%23FFCD00' points='450,150 488,266 610,266 511,338 549,454 450,382 351,454 389,338 290,266 412,266'/%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.06;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Top Header (No logo on upper left) */
     header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 0.9rem 1.25rem;
+      background: linear-gradient(90deg, #b91c1c, #dc2626);
+      border-bottom: 3px solid var(--gold);
+      color: #fff;
+      padding: 0.95rem 1.25rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -33,48 +59,61 @@
       z-index: 30;
       gap: 0.75rem;
     }
-    .brand h1 { font-size: 1.1rem; font-weight: 800; }
-    .brand p { font-size: 0.78rem; color: var(--muted); }
+    .brand h1 { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.01em; }
+    .brand p { font-size: 0.78rem; color: #fef3c7; }
     .header-actions { display: flex; gap: 0.5rem; }
 
     .btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 0.5rem 0.85rem;
+      border: 1px solid rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      padding: 0.48rem 0.85rem;
       border-radius: 8px;
       font-weight: 600;
       font-size: 0.82rem;
       cursor: pointer;
     }
-    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn:hover { background: rgba(255,255,255,0.22); }
+    .btn-gold {
+      background: var(--gold);
+      color: #1f1a17;
+      border-color: var(--gold);
+    }
+    .btn-gold:hover { background: #fbbf24; }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
 
     /* Navigation Tabs + Arrows */
     .nav-bar {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.96);
       border-bottom: 1px solid var(--border);
-      padding: 0.6rem 1rem;
+      padding: 0.55rem 1rem;
       display: flex;
       align-items: center;
-      gap: 0.4rem;
+      justify-content: center;
+      gap: 0.35rem;
       overflow-x: auto;
       position: sticky;
-      top: 63px;
+      top: 66px;
       z-index: 25;
     }
     .nav-arrow {
-      min-width: 34px;
-      height: 34px;
-      border-radius: 8px;
+      min-width: 32px;
+      height: 32px;
+      border-radius: 6px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: #fff;
+      color: var(--text);
       font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
     }
     .nav-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
     .tab-btn {
-      padding: 0.45rem 0.75rem;
+      padding: 0.4rem 0.75rem;
       border-radius: 8px;
       border: 1px solid transparent;
       background: transparent;
@@ -84,11 +123,13 @@
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
+      text-align: center;
     }
+    .tab-btn small { display: block; font-size: 0.66rem; font-weight: 500; opacity: 0.8; }
     .tab-btn.active {
       background: var(--accent-soft);
       color: var(--accent);
-      border-color: #99f6e4;
+      border-color: var(--gold);
     }
 
     /* Left-side Drawer */
@@ -106,7 +147,7 @@
       width: 340px;
       max-width: 90vw;
       height: 100vh;
-      background: var(--surface);
+      background: #fff;
       border-right: 1px solid var(--border);
       transform: translateX(-100%);
       transition: transform 0.25s ease;
@@ -118,110 +159,159 @@
     .drawer-overlay.open { display: block; }
     .drawer-header {
       padding: 1rem 1.25rem;
-      border-bottom: 1px solid var(--border);
+      background: var(--accent);
+      color: #fff;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      border-bottom: 2px solid var(--gold);
     }
-    .close-btn { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted); }
+    .close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #fff; }
     .drawer-body { padding: 1.25rem; overflow-y: auto; flex: 1; }
     .doc-group { margin-bottom: 1.25rem; }
-    .doc-group h3 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.5rem; }
+    .doc-group h3 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.5rem; }
     .doc-link {
       display: block;
-      padding: 0.65rem 0.85rem;
+      padding: 0.7rem 0.85rem;
       border: 1px solid var(--border);
       border-radius: 8px;
       text-decoration: none;
       color: var(--text);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       margin-bottom: 0.5rem;
-      background: #f8fafc;
+      background: #fffaf0;
     }
-    .doc-link strong { display: block; font-size: 0.84rem; }
-    .doc-link span { font-size: 0.76rem; color: var(--muted); }
+    .doc-link:hover { border-color: var(--accent); }
+    .doc-link strong { display: block; font-size: 0.84rem; color: var(--accent); }
+    .doc-link span { font-size: 0.75rem; color: var(--muted); }
 
     /* Main Container */
-    main { max-width: 960px; margin: 1.25rem auto; padding: 0 1rem; }
+    main { max-width: 980px; margin: 1.25rem auto; padding: 0 1rem; }
     .page-section { display: none; }
     .page-section.active { display: block; }
 
-    h2.sec-title { font-size: 1.05rem; margin: 1.25rem 0 0.75rem; }
+    h2.sec-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 1.35rem 0 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
     h2.sec-title:first-child { margin-top: 0; }
 
-    /* Boarding Pass Style */
-    .boarding-pass {
+    /* Trip.com-style Horizontal Flight Rows */
+    .flight-row {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
+      border-radius: 10px;
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 0.65rem;
       display: grid;
-      grid-template-columns: 1fr 200px;
-      margin-bottom: 0.9rem;
+      grid-template-columns: 150px 1.2fr 1.2fr 130px 125px;
+      align-items: center;
+      gap: 0.75rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
     }
-    .bp-main { padding: 1rem 1.2rem; border-right: 2px dashed var(--border); }
-    .bp-stub { padding: 1rem; background: #f8fafc; display: flex; flex-direction: column; justify-content: center; gap: 0.3rem; }
-    .bp-airline { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 0.18rem 0.55rem; border-radius: 999px; color: #fff; margin-bottom: 0.5rem; }
-    .bp-ceb { background: var(--ceb-blue); }
-    .bp-vj { background: var(--vj-red); }
-    .bp-route { display: flex; align-items: center; justify-content: space-between; margin: 0.35rem 0 0.75rem; }
-    .bp-code { font-size: 1.55rem; font-weight: 800; }
-    .bp-city { font-size: 0.75rem; color: var(--muted); }
-    .bp-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; font-size: 0.82rem; }
-    .bp-meta label, .bp-stub label { display: block; font-size: 0.68rem; text-transform: uppercase; color: var(--muted); }
+    .fl-airline { font-weight: 700; font-size: 0.88rem; }
+    .fl-airline small { display: block; color: var(--muted); font-weight: 500; font-size: 0.74rem; }
+    .fl-airline.ceb { border-left: 4px solid #0284c7; padding-left: 0.55rem; }
+    .fl-airline.vj { border-left: 4px solid #da251d; padding-left: 0.55rem; }
+    .fl-route strong { font-size: 0.96rem; display: block; }
+    .fl-route span, .fl-info span { font-size: 0.75rem; color: var(--muted); }
+    .fl-info strong { font-size: 0.86rem; display: block; }
+    .fl-bag {
+      font-size: 0.74rem;
+      background: #fff7ed;
+      color: #9a3412;
+      border: 1px solid #fed7aa;
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
+      text-align: center;
+      font-weight: 600;
+    }
+    .fl-status { text-align: right; }
+    .pill-ok {
+      display: inline-block;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+    }
+    .fl-status small { display: block; font-size: 0.7rem; color: var(--muted); margin-top: 0.15rem; }
 
-    /* Cards & Grids */
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.85rem; }
+    /* Accommodations Grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.75rem; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.95rem 1.1rem;
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
     }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.25rem; }
+    .card h3 { font-size: 0.92rem; font-weight: 700; }
+    .card p { font-size: 0.78rem; color: var(--muted); }
     .badge {
       display: inline-block;
       font-size: 0.68rem;
       font-weight: 700;
-      padding: 0.12rem 0.45rem;
-      border-radius: 5px;
-      background: #fef3c7;
-      color: #92400e;
-      margin-bottom: 0.35rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+      white-space: nowrap;
     }
-    .badge.confirmed { background: #dcfce7; color: #166534; }
+    .badge.confirmed { background: var(--ok-bg); color: var(--ok-text); }
     .badge.michelin { background: #fee2e2; color: #991b1b; }
+
+    /* Travelers Pills */
+    .traveler-wrap { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .traveler-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+    .traveler-pill.guide { background: var(--accent-soft); border-color: var(--gold); font-weight: 600; }
 
     /* Overview List */
     .overview-item {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.75rem 1rem;
-      margin-bottom: 0.5rem;
+      border-radius: 8px;
+      padding: 0.7rem 1rem;
+      margin-bottom: 0.45rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       cursor: pointer;
     }
-    .overview-item:hover { border-color: var(--accent); }
-    .overview-item small { color: var(--muted); }
+    .overview-item:hover { border-color: var(--accent); background: #fffdf7; }
+    .overview-item small { color: var(--muted); font-size: 0.8rem; }
 
-    /* Checklist & Food Cards */
+    /* Day Sections */
     .day-banner {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem 1.25rem;
+      border-left: 4px solid var(--accent);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.2rem;
       margin-bottom: 1rem;
     }
-    .day-banner h2 { font-size: 1.2rem; }
-    .day-banner p { font-size: 0.85rem; color: var(--muted); }
+    .day-banner h2 { font-size: 1.15rem; color: var(--text); }
+    .day-banner p { font-size: 0.84rem; color: var(--muted); }
 
     .checklist { display: grid; gap: 0.5rem; margin-bottom: 1.25rem; }
     .check-row {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 8px;
       padding: 0.7rem 0.95rem;
       display: flex;
       align-items: flex-start;
@@ -232,28 +322,21 @@
     .check-row.done span.label-text { text-decoration: line-through; color: var(--muted); }
     .check-row .meta { display: block; font-size: 0.76rem; color: var(--muted); }
 
-    .food-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; }
+    .food-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.85rem; }
     .food-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 10px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
     }
-    .food-card img { width: 100%; height: 145px; object-fit: cover; background: #e2e8f0; }
-    .food-body { padding: 0.85rem; flex: 1; display: flex; flex-direction: column; gap: 0.35rem; }
-    .food-check { display: flex; align-items: flex-start; gap: 0.5rem; font-weight: 700; font-size: 0.92rem; cursor: pointer; }
+    .food-card img { width: 100%; height: 140px; object-fit: cover; background: #f3e0c2; }
+    .food-body { padding: 0.8rem; flex: 1; display: flex; flex-direction: column; gap: 0.3rem; }
+    .food-check { display: flex; align-items: flex-start; gap: 0.5rem; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
     .food-check input { margin-top: 0.2rem; width: 16px; height: 16px; accent-color: var(--accent); }
-    .food-desc { font-size: 0.8rem; color: var(--muted); flex: 1; }
-    .food-link {
-      display: inline-block;
-      margin-top: 0.35rem;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--accent);
-      text-decoration: none;
-    }
+    .food-desc { font-size: 0.79rem; color: var(--muted); flex: 1; }
+    .food-link { font-size: 0.77rem; font-weight: 600; color: var(--accent); text-decoration: none; margin-top: 0.25rem; }
 
     /* Footer Arrow Nav */
     .bottom-nav {
@@ -264,19 +347,22 @@
       border-top: 1px solid var(--border);
     }
 
-    @media (max-width: 640px) {
-      .boarding-pass { grid-template-columns: 1fr; }
-      .bp-main { border-right: none; border-bottom: 2px dashed var(--border); }
+    @media (max-width: 720px) {
+      .flight-row { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+      .fl-status { text-align: left; }
+      .nav-bar { justify-content: flex-start; }
     }
 
-    /* Print / PDF Styling - Shows ALL days & ALL food checklists */
+    /* Print / PDF Styling */
     @media print {
+      body::before { display: none; }
       header .header-actions, .nav-bar, .bottom-nav, .drawer, .drawer-overlay { display: none !important; }
       body { background: #fff; padding: 0; }
+      header { background: #b91c1c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .page-section { display: block !important; page-break-after: always; }
       .page-section:last-child { page-break-after: auto; }
-      .food-card img { height: 95px; }
-      .boarding-pass, .card, .food-card, .check-row { break-inside: avoid; }
+      .food-card img { height: 90px; }
+      .flight-row, .card, .food-card, .check-row { break-inside: avoid; }
     }
   </style>
 </head>
@@ -284,27 +370,27 @@
 
   <header>
     <div class="brand">
-      <h1>Vietnam Trip 2027</h1>
-      <p>Jan 28 – Feb 5 • Da Nang • Hanoi • Sapa</p>
+      <h1>Vietnam Trip 2027 ★</h1>
+      <p>Jan 28 – Feb 5, 2027 • 9 Days • 7 Travelers • Da Nang • Hanoi • Sapa</p>
     </div>
     <div class="header-actions">
       <button class="btn" onclick="toggleDrawer()">Documents</button>
-      <button class="btn btn-primary" onclick="window.print()">Export PDF</button>
+      <button class="btn btn-gold" onclick="window.print()">Export PDF</button>
     </div>
   </header>
 
   <nav class="nav-bar" id="navBar">
     <button class="nav-arrow" id="prevTop" onclick="stepPage(-1)">←</button>
-    <button class="tab-btn active" onclick="showPage(0)">HOME</button>
-    <button class="tab-btn" onclick="showPage(1)">Day 1</button>
-    <button class="tab-btn" onclick="showPage(2)">Day 2</button>
-    <button class="tab-btn" onclick="showPage(3)">Day 3</button>
-    <button class="tab-btn" onclick="showPage(4)">Day 4</button>
-    <button class="tab-btn" onclick="showPage(5)">Day 5</button>
-    <button class="tab-btn" onclick="showPage(6)">Day 6</button>
-    <button class="tab-btn" onclick="showPage(7)">Day 7</button>
-    <button class="tab-btn" onclick="showPage(8)">Day 8</button>
-    <button class="tab-btn" onclick="showPage(9)">Day 9</button>
+    <button class="tab-btn active" onclick="showPage(0)">★ HOME</button>
+    <button class="tab-btn" onclick="showPage(1)">Day 1<small>Jan 28</small></button>
+    <button class="tab-btn" onclick="showPage(2)">Day 2<small>Jan 29</small></button>
+    <button class="tab-btn" onclick="showPage(3)">Day 3<small>Jan 30</small></button>
+    <button class="tab-btn" onclick="showPage(4)">Day 4<small>Jan 31</small></button>
+    <button class="tab-btn" onclick="showPage(5)">Day 5<small>Feb 1</small></button>
+    <button class="tab-btn" onclick="showPage(6)">Day 6<small>Feb 2</small></button>
+    <button class="tab-btn" onclick="showPage(7)">Day 7<small>Feb 3</small></button>
+    <button class="tab-btn" onclick="showPage(8)">Day 8<small>Feb 4</small></button>
+    <button class="tab-btn" onclick="showPage(9)">Day 9<small>Feb 5</small></button>
     <button class="nav-arrow" id="nextTop" onclick="stepPage(1)">→</button>
   </nav>
 
@@ -329,8 +415,8 @@
       </div>
       <div class="doc-group">
         <h3>Accommodations</h3>
-        <div class="doc-link"><strong>Da Nang Hotel</strong><span>Pending confirmation</span></div>
-        <div class="doc-link"><strong>Hanoi Hotel</strong><span>Pending confirmation</span></div>
+        <div class="doc-link"><strong>Da Nang Hotel</strong><span>Jan 28 – Jan 30 • Pending TBD</span></div>
+        <div class="doc-link"><strong>Hanoi Hotel</strong><span>Jan 30 – Feb 2 • Pending TBD</span></div>
         <a class="doc-link" href="Dynia-Adriano_2027-02-02.pdf" target="_blank">
           <strong>Lá Đỏ Homestay (Sapa)</strong>
           <span>Feb 2 – Feb 4, 2027 • Confirmed</span>
@@ -342,95 +428,61 @@
   <main>
     <!-- PAGE 0: HOME -->
     <section class="page-section active" data-page="0">
-      <h2 class="sec-title">Flights (Boarding Pass)</h2>
+      <h2 class="sec-title">✈ Flights & Bookings</h2>
 
-      <div class="boarding-pass">
-        <div class="bp-main">
-          <span class="bp-airline bp-ceb">Cebu Pacific • 5J 5758</span>
-          <div class="bp-route">
-            <div><div class="bp-code">MNL</div><div class="bp-city">NAIA Terminal 3</div></div>
-            <div>✈ 2h 45m</div>
-            <div style="text-align:right"><div class="bp-code">DAD</div><div class="bp-city">Da Nang Terminal 2</div></div>
-          </div>
-          <div class="bp-meta">
-            <div><label>Date</label><strong>Jan 28, 2027</strong></div>
-            <div><label>Departure</label><strong>5:30 AM</strong></div>
-            <div><label>Arrival</label><strong>7:15 AM</strong></div>
-          </div>
-        </div>
-        <div class="bp-stub">
-          <label>Ref</label><strong>INCIQN</strong>
-          <label>Flight</label><strong>5J 5758</strong>
-          <label>Baggage</label><strong>10kg Hand-carry</strong>
-        </div>
+      <div class="flight-row">
+        <div class="fl-airline ceb">Cebu Pacific<small>5J 5758</small></div>
+        <div class="fl-route"><strong>MNL → DAD</strong><span>Jan 28, 2027 • 05:30 – 07:15</span></div>
+        <div class="fl-info"><strong>2h 45m • Direct</strong><span>NAIA T3 to Da Nang T2</span></div>
+        <div class="fl-bag">10kg hand-carry</div>
+        <div class="fl-status"><span class="pill-ok">✓ Confirmed</span><small>Ref: INCIQN</small></div>
       </div>
 
-      <div class="boarding-pass">
-        <div class="bp-main">
-          <span class="bp-airline bp-vj">VietJet Air • VJ516</span>
-          <div class="bp-route">
-            <div><div class="bp-code">DAD</div><div class="bp-city">Da Nang Terminal 1</div></div>
-            <div>✈ 1h 20m</div>
-            <div style="text-align:right"><div class="bp-code">HAN</div><div class="bp-city">Hanoi Terminal 1</div></div>
-          </div>
-          <div class="bp-meta">
-            <div><label>Date</label><strong>Jan 30, 2027</strong></div>
-            <div><label>Departure</label><strong>8:35 PM</strong></div>
-            <div><label>Arrival</label><strong>9:55 PM</strong></div>
-          </div>
-        </div>
-        <div class="bp-stub">
-          <label>Flight</label><strong>VJ516</strong>
-          <label>Aircraft</label><strong>Airbus A321</strong>
-          <label>Class</label><strong>Economy</strong>
-        </div>
+      <div class="flight-row">
+        <div class="fl-airline vj">VietJet Air<small>VJ516</small></div>
+        <div class="fl-route"><strong>DAD → HAN</strong><span>Jan 30, 2027 • 20:35 – 21:55</span></div>
+        <div class="fl-info"><strong>1h 20m • Direct</strong><span>Da Nang T1 to Hanoi T1</span></div>
+        <div class="fl-bag">Hand-carry only</div>
+        <div class="fl-status"><span class="pill-ok">✓ Confirmed</span><small>Airbus A321</small></div>
       </div>
 
-      <div class="boarding-pass">
-        <div class="bp-main">
-          <span class="bp-airline bp-ceb">Cebu Pacific • 5J 747</span>
-          <div class="bp-route">
-            <div><div class="bp-code">HAN</div><div class="bp-city">Noi Bai Terminal 2</div></div>
-            <div>✈ 3h 35m</div>
-            <div style="text-align:right"><div class="bp-code">MNL</div><div class="bp-city">NAIA Terminal 3</div></div>
-          </div>
-          <div class="bp-meta">
-            <div><label>Date</label><strong>Feb 5, 2027</strong></div>
-            <div><label>Departure</label><strong>2:20 AM</strong></div>
-            <div><label>Arrival</label><strong>6:55 AM</strong></div>
-          </div>
-        </div>
-        <div class="bp-stub">
-          <label>Ref</label><strong>INCIQN</strong>
-          <label>Flight</label><strong>5J 747</strong>
-          <label>Baggage</label><strong>10kg Hand-carry</strong>
-        </div>
+      <div class="flight-row">
+        <div class="fl-airline ceb">Cebu Pacific<small>5J 747</small></div>
+        <div class="fl-route"><strong>HAN → MNL</strong><span>Feb 5, 2027 • 02:20 – 06:55</span></div>
+        <div class="fl-info"><strong>3h 35m • Direct</strong><span>Noi Bai T2 to NAIA T3</span></div>
+        <div class="fl-bag">10kg hand-carry</div>
+        <div class="fl-status"><span class="pill-ok">✓ Confirmed</span><small>Ref: INCIQN</small></div>
       </div>
 
-      <h2 class="sec-title">Accommodations</h2>
-      <div class="grid-2">
-        <div class="card"><span class="badge">TBD</span><h3>Da Nang Hotel</h3><p>Jan 28 – Jan 30, 2027</p></div>
-        <div class="card"><span class="badge">TBD</span><h3>Hanoi Hotel</h3><p>Jan 30 – Feb 2, 2027</p></div>
+      <h2 class="sec-title">🏨 Accommodations</h2>
+      <div class="grid-3">
         <div class="card">
-          <span class="badge confirmed">Confirmed</span>
-          <h3>Lá Đỏ Homestay (Sapa)</h3>
-          <p>Feb 2 – Feb 4, 2027 • 31 Hoàng Liên, Sapa</p>
-          <p>Check-in: 2:00 PM | Check-out: 11:00 AM</p>
+          <div class="card-head"><h3>Da Nang Hotel</h3><span class="badge">Pending TBD</span></div>
+          <p>Jan 28 – Jan 30 (2 Nights)</p>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Hanoi Hotel</h3><span class="badge">Pending TBD</span></div>
+          <p>Jan 30 – Feb 2 (3 Nights)</p>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Lá Đỏ Homestay (Sapa)</h3><span class="badge confirmed">✓ Confirmed</span></div>
+          <p>Feb 2 – Feb 4 (2 Nights)</p>
+          <p>Check-in: 2:00 PM • Check-out: 11:00 AM • 31 Hoàng Liên, Sapa</p>
         </div>
       </div>
 
-      <h2 class="sec-title">Travelers & Tour Guide</h2>
-      <div class="grid-2">
-        <div class="card">Ms. Dyñia Adriano • <small>Adult</small></div>
-        <div class="card">Mr. John Arnel Santos • <small>Adult</small></div>
-        <div class="card">Ms. Concepcion Santos • <small>Adult</small></div>
-        <div class="card">Mr. German Santos • <small>Adult</small></div>
-        <div class="card">Ms. Joyce Antoinnette Santos • <small>Adult</small></div>
-        <div class="card">Ms. Alexandra Danielle Santos • <small>Child</small></div>
-        <div class="card"><strong>Alvir Estrella</strong> • <small>Tour Guide</small></div>
+      <h2 class="sec-title">👥 Travelers & Group</h2>
+      <div class="traveler-wrap">
+        <div class="traveler-pill">Ms. Dyñia Adriano <small>(Adult)</small></div>
+        <div class="traveler-pill">Mr. John Arnel Santos <small>(Adult)</small></div>
+        <div class="traveler-pill">Ms. Concepcion Santos <small>(Adult)</small></div>
+        <div class="traveler-pill">Mr. German Santos <small>(Adult)</small></div>
+        <div class="traveler-pill">Ms. Joyce Antoinnette Santos <small>(Adult)</small></div>
+        <div class="traveler-pill">Ms. Alexandra Danielle Santos <small>(Child)</small></div>
+        <div class="traveler-pill guide">Alvir Estrella <small>(Tour Guide)</small></div>
       </div>
 
-      <h2 class="sec-title">Itinerary Overview (Days 1–9)</h2>
+      <h2 class="sec-title">📍 Itinerary Overview (Days 1–9)</h2>
       <div class="overview-item" onclick="showPage(1)"><strong>Day 1 (Jan 28)</strong><small>Arrival Da Nang • My Khe & Pamper • Hoi An Night →</small></div>
       <div class="overview-item" onclick="showPage(2)"><strong>Day 2 (Jan 29)</strong><small>Ba Na Hills Whole Day • Da Nang Dinner →</small></div>
       <div class="overview-item" onclick="showPage(3)"><strong>Day 3 (Jan 30)</strong><small>Da Nang Food Crawl • Han Market • Flight to Hanoi →</small></div>
@@ -451,7 +503,7 @@
       <h2 class="sec-title">Destinations Checklist</h2>
       <div class="checklist">
         <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Arrive at Da Nang Airport (7:15 AM)</strong><span class="meta">Transfer to Da Nang Hotel / bag drop</span></span></label>
-        <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>My Khe Beach Chill & Pamper</strong><span class="meta">Massage, nails, hair spa (Recommended!)</span></span></label>
+        <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>My Khe Beach Chill & Pamper</strong><span class="meta">Massage, nails, hair spa</span></span></label>
         <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Hoi An Ancient Town (4:30 PM – Evening)</strong><span class="meta">Lantern boat ride, night market, walking tour</span></span></label>
       </div>
       <h2 class="sec-title">Must-Try Food & Cafes</h2>
@@ -468,15 +520,15 @@
           <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=80" alt="Art Coffee Hoi An">
           <div class="food-body">
             <label class="food-check"><input type="checkbox"><span>ART COFFEE HỘI AN</span></label>
-            <p class="food-desc">Egg, Salt & Coconut Coffee (open until ~4–5 PM — visit first!).</p>
+            <p class="food-desc">Egg, Salt & Coconut Coffee (open until ~4–5 PM).</p>
             <a class="food-link" href="https://www.tripadvisor.com/Search?q=Art+Coffee+Hoi+An" target="_blank">View Photos & Reviews →</a>
           </div>
         </div>
         <div class="food-card">
           <img src="https://images.unsplash.com/photo-1555126634-323283e090fa?w=600&q=80" alt="Banh Mi Phuong">
           <div class="food-body">
-            <label class="food-check"><input type="checkbox"><span>Bánh Mì Phượng (Hoi An)</span></label>
-            <p class="food-desc">Anthony Bourdain-famous banh mi in Hoi An.</p>
+            <label class="food-check"><input type="checkbox"><span>Bánh Mì Phượng / Madam Khanh</span></label>
+            <p class="food-desc">Iconic Hoi An banh mi spots.</p>
             <a class="food-link" href="https://www.tripadvisor.com/Search?q=Banh+Mi+Phuong+Hoi+An" target="_blank">View Photos & Reviews →</a>
           </div>
         </div>
@@ -533,7 +585,7 @@
       <h2 class="sec-title">Destinations Checklist</h2>
       <div class="checklist">
         <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Han Market</strong><span class="meta">Pasalubong, dried mango, cashew, coffee beans</span></span></label>
-        <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Marble Mountains / Lady Buddha (Optional)</strong></span></label>
+        <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Marble Mountains & Linh Ung Pagoda (Optional)</strong></span></label>
         <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Son Tra Marina Cafe (Optional)</strong><span class="meta">Blue & white Santorini aesthetic</span></span></label>
         <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Flight VJ516: DAD (8:35 PM) → HAN (9:55 PM)</strong><span class="meta">Transfer to Hanoi Hotel</span></span></label>
       </div>
@@ -543,7 +595,7 @@
           <img src="https://images.unsplash.com/photo-1582878836629-29b7ad1cdc43?w=600&q=80" alt="Co Ba Pho Bo">
           <div class="food-body">
             <label class="food-check"><input type="checkbox"><span>Cô Ba Phở Bò</span></label>
-            <p class="food-desc">Instagrammable vintage Hoi An-style interior by the Han River.</p>
+            <p class="food-desc">Vintage Hoi An-style interior by the Han River.</p>
             <a class="food-link" href="https://www.tripadvisor.com/Search?q=Co+Ba+Pho+Bo+Da+Nang" target="_blank">View Photos & Reviews →</a>
           </div>
         </div>
@@ -725,8 +777,8 @@
 
     <!-- Bottom Left/Right Arrows -->
     <div class="bottom-nav">
-      <button class="btn" id="prevBot" onclick="stepPage(-1)">← Previous</button>
-      <button class="btn btn-primary" id="nextBot" onclick="stepPage(1)">Next →</button>
+      <button class="btn btn-outline" id="prevBot" onclick="stepPage(-1)">← Previous</button>
+      <button class="btn btn-gold" id="nextBot" onclick="stepPage(1)">Next →</button>
     </div>
   </main>
 

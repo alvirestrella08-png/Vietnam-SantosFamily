@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vietnam Trip 2027 | Da Nang • Hanoi • Sapa</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #18181b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --vj-red: #e11d48;
+      --ceb-blue: #0284c7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 4rem; }
+
+    /* Top Bar */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      gap: 0.75rem;
+    }
+    .brand h1 { font-size: 1.1rem; font-weight: 800; }
+    .brand p { font-size: 0.78rem; color: var(--muted); }
+    .header-actions { display: flex; gap: 0.5rem; }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    /* Navigation Tabs + Arrows */
+    .nav-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.6rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      overflow-x: auto;
+      position: sticky;
+      top: 63px;
+      z-index: 25;
+    }
+    .nav-arrow {
+      min-width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .nav-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
+    .tab-btn {
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: #99f6e4;
+    }
+
+    /* Left-side Drawer */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      z-index: 40;
+    }
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 340px;
+      max-width: 90vw;
+      height: 100vh;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-overlay.open { display: block; }
+    .drawer-header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .close-btn { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted); }
+    .drawer-body { padding: 1.25rem; overflow-y: auto; flex: 1; }
+    .doc-group { margin-bottom: 1.25rem; }
+    .doc-group h3 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.5rem; }
+    .doc-link {
+      display: block;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.88rem;
+      margin-bottom: 0.5rem;
+      background: #f8fafc;
+    }
+    .doc-link strong { display: block; font-size: 0.84rem; }
+    .doc-link span { font-size: 0.76rem; color: var(--muted); }
+
+    /* Main Container */
+    main { max-width: 960px; margin: 1.25rem auto; padding: 0 1rem; }
+    .page-section { display: none; }
+    .page-section.active { display: block; }
+
+    h2.sec-title { font-size: 1.05rem; margin: 1.25rem 0 0.75rem; }
+    h2.sec-title:first-child { margin-top: 0; }
+
+    /* Boarding Pass Style */
+    .boarding-pass {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 200px;
+      margin-bottom: 0.9rem;
+    }
+    .bp-main { padding: 1rem 1.2rem; border-right: 2px dashed var(--border); }
+    .bp-stub { padding: 1rem; background: #f8fafc; display: flex; flex-direction: column; justify-content: center; gap: 0.3rem; }
+    .bp-airline { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 0.18rem 0.55rem; border-radius: 999px; color: #fff; margin-bottom: 0.5rem; }
+    .bp-ceb { background: var(--ceb-blue); }
+    .bp-vj { background: var(--vj-red); }
+    .bp-route { display: flex; align-items: center; justify-content: space-between; margin: 0.35rem 0 0.75rem; }
+    .bp-code { font-size: 1.55rem; font-weight: 800; }
+    .bp-city { font-size: 0.75rem; color: var(--muted); }
+    .bp-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; font-size: 0.82rem; }
+    .bp-meta label, .bp-stub label { display: block; font-size: 0.68rem; text-transform: uppercase; color: var(--muted); }
+
+    /* Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.85rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem 1.1rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.12rem 0.45rem;
+      border-radius: 5px;
+      background: #fef3c7;
+      color: #92400e;
+      margin-bottom: 0.35rem;
+    }
+    .badge.confirmed { background: #dcfce7; color: #166534; }
+    .badge.michelin { background: #fee2e2; color: #991b1b; }
+
+    /* Overview List */
+    .overview-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .overview-item:hover { border-color: var(--accent); }
+    .overview-item small { color: var(--muted); }
+
+    /* Checklist & Food Cards */
+    .day-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .day-banner h2 { font-size: 1.2rem; }
+    .day-banner p { font-size: 0.85rem; color: var(--muted); }
+
+    .checklist { display: grid; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .check-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.7rem 0.95rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      cursor: pointer;
+    }
+    .check-row input { margin-top: 0.25rem; width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
+    .check-row.done span.label-text { text-decoration: line-through; color: var(--muted); }
+    .check-row .meta { display: block; font-size: 0.76rem; color: var(--muted); }
+
+    .food-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; }
+    .food-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .food-card img { width: 100%; height: 145px; object-fit: cover; background: #e2e8f0; }
+    .food-body { padding: 0.85rem; flex: 1; display: flex; flex-direction: column; gap: 0.35rem; }
+    .food-check { display: flex; align-items: flex-start; gap: 0.5rem; font-weight: 700; font-size: 0.92rem; cursor: pointer; }
+    .food-check input { margin-top: 0.2rem; width: 16px; height: 16px; accent-color: var(--accent); }
+    .food-desc { font-size: 0.8rem; color: var(--muted); flex: 1; }
+    .food-link {
+      display: inline-block;
+      margin-top: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Footer Arrow Nav */
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      .boarding-pass { grid-template-columns: 1fr; }
+      .bp-main { border-right: none; border-bottom: 2px dashed var(--border); }
+    }
+
+    /* Print / PDF Styling - Shows ALL days & ALL food checklists */
+    @media print {
+      header .header-actions, .nav-bar, .bottom-nav, .drawer, .drawer-overlay { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .page-section { display: block !important; page-break-after: always; }
+      .page-section:last-child { page-break-after: auto; }
+      .food-card img { height: 95px; }
+      .boarding-pass, .card, .food-card, .check-row { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <h1>Vietnam Trip 2027</h1>
+      <p>Jan 28 – Feb 5 • Da Nang • Hanoi • Sapa</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn" onclick="toggleDrawer()">Documents</button>
+      <button class="btn btn-primary" onclick="window.print()">Export PDF</button>
+    </div>
+  </header>
+
+  <nav class="nav-bar" id="navBar">
+    <button class="nav-arrow" id="prevTop" onclick="stepPage(-1)">←</button>
+    <button class="tab-btn active" onclick="showPage(0)">HOME</button>
+    <button class="tab-btn" onclick="showPage(1)">Day 1</button>
+    <button class="tab-btn" onclick="showPage(2)">Day 2</button>
+    <button class="tab-btn" onclick="showPage(3)">Day 3</button>
+    <button class="tab-btn" onclick="showPage(4)">Day 4</button>
+    <button class="tab-btn" onclick="showPage(5)">Day 5</button>
+    <button class="tab-btn" onclick="showPage(6)">Day 6</button>
+    <button class="tab-btn" onclick="showPage(7)">Day 7</button>
+    <button class="tab-btn" onclick="showPage(8)">Day 8</button>
+    <button class="tab-btn" onclick="showPage(9)">Day 9</button>
+    <button class="nav-arrow" id="nextTop" onclick="stepPage(1)">→</button>
+  </nav>
+
+  <!-- Left-side Documents Drawer -->
+  <div class="drawer-overlay" id="overlay" onclick="toggleDrawer()"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-header">
+      <h2>Trip Documents</h2>
+      <button class="close-btn" onclick="toggleDrawer()">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <div class="doc-group">
+        <h3>Flights</h3>
+        <a class="doc-link" href="MNL to DNG - HAN - MNL.pdf" target="_blank">
+          <strong>Cebu Pacific — Ref: INCIQN</strong>
+          <span>MNL → DAD (Jan 28) • HAN → MNL (Feb 5)</span>
+        </a>
+        <div class="doc-link">
+          <strong>VietJet Air — VJ516</strong>
+          <span>DAD (T1) 8:35 PM → HAN (T1) 9:55 PM • Jan 30, 2027</span>
+        </div>
+      </div>
+      <div class="doc-group">
+        <h3>Accommodations</h3>
+        <div class="doc-link"><strong>Da Nang Hotel</strong><span>Pending confirmation</span></div>
+        <div class="doc-link"><strong>Hanoi Hotel</strong><span>Pending confirmation</span></div>
+        <a class="doc-link" href="Dynia-Adriano_2027-02-02.pdf" target="_blank">
+          <strong>Lá Đỏ Homestay (Sapa)</strong>
+          <span>Feb 2 – Feb 4, 2027 • Confirmed</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- PAGE 0: HOME -->
+    <section class="page-section active" data-page="0">
+      <h2 class="sec-title">Flights (Boarding Pass)</h2>
+
+      <div class="boarding-pass">
+        <div class="bp-main">
+          <span class="bp-airline bp-ceb">Cebu Pacific • 5J 5758</span>
+          <div class="bp-route">
+            <div><div class="bp-code">MNL</div><div class="bp-city">NAIA Terminal 3</div></div>
+            <div>✈ 2h 45m</div>
+            <div style="text-align:right"><div class="bp-code">DAD</div><div class="bp-city">Da Nang Terminal 2</div></div>
+          </div>
+          <div class="bp-meta">
+            <div><label>Date</label><strong>Jan 28, 2027</strong></div>
+            <div><label>Departure</label><strong>5:30 AM</strong></div>
+            <div><label>Arrival</label><strong>7:15 AM</strong></div>
+          </div>
+        </div>
+        <div class="bp-stub">
+          <label>Ref</label><strong>INCIQN</strong>
+          <label>Flight</label><strong>5J 5758</strong>
+          <label>Baggage</label><strong>10kg Hand-carry</strong>
+        </div>
+      </div>
+
+      <div class="boarding-pass">
+        <div class="bp-main">
+          <span class="bp-airline bp-vj">VietJet Air • VJ516</span>
+          <div class="bp-route">
+            <div><div class="bp-code">DAD</div><div class="bp-city">Da Nang Terminal 1</div></div>
+            <div>✈ 1h 20m</div>
+            <div style="text-align:right"><div class="bp-code">HAN</div><div class="bp-city">Hanoi Terminal 1</div></div>
+          </div>
+          <div class="bp-meta">
+            <div><label>Date</label><strong>Jan 30, 2027</strong></div>
+            <div><label>Departure</label><strong>8:35 PM</strong></div>
+            <div><label>Arrival</label><strong>9:55 PM</strong></div>
+          </div>
+        </div>
+        <div class="bp-stub">
+          <label>Flight</label><strong>VJ516</strong>
+          <label>Aircraft</label><strong>Airbus A321</strong>
+          <label>Class</label><strong>Economy</strong>
+        </div>
+      </div>
+
+      <div class="boarding-pass">
+        <div class="bp-main">
+          <span class="bp-airline bp-ceb">Cebu Pacific • 5J 747</span>
+          <div class="bp-route">
+            <div><div class="bp-code">HAN</div><div class="bp-city">Noi Bai Terminal 2</div></div>
+            <div>✈ 3h 35m</div>
+            <div style="text-align:right"><div class="bp-code">MNL</div><div class="bp-city">NAIA Terminal 3</div></div>
+          </div>
+          <div class="bp-meta">
+            <div><label>Date</label><strong>Feb 5, 2027</strong></div>
+            <div><label>Departure</label><strong>2:20 AM</strong></div>
+            <div><label>Arrival</label><strong>6:55 AM</strong></div>
+          </div>
+        </div>
+        <div class="bp-stub">
+          <label>Ref</label><strong>INCIQN</strong>
+          <label>Flight</label><strong>5J 747</strong>
+          <label>Baggage</label><strong>10kg Hand-carry</strong>
+        </div>
+      </div>
+
+      <h2 class="sec-title">Accommodations</h2>
+      <div class="grid-2">
+        <div class="card"><span class="badge">TBD</span><h3>Da Nang Hotel</h3><p>Jan 28 – Jan 30, 2027</p></div>
+        <div class="card"><span class="badge">TBD</span><h3>Hanoi Hotel</h3><p>Jan 30 – Feb 2, 2027</p></div>
+        <div class="card">
+          <span class="badge confirmed">Confirmed</span>
+          <h3>Lá Đỏ Homestay (Sapa)</h3>
+          <p>Feb 2 – Feb 4, 2027 • 31 Hoàng Liên, Sapa</p>
+          <p>Check-in: 2:00 PM | Check-out: 11:00 AM</p>
+        </div>
+      </div>
+
+      <h2 class="sec-title">Travelers & Tour Guide</h2>
+      <div class="grid-2">
+        <div class="card">Ms. Dyñia Adriano • <small>Adult</small></div>
+        <div class="card">Mr. John Arnel Santos • <small>Adult</small></div>
+        <div class="card">Ms. Concepcion Santos • <small>Adult</small></div>
+        <div class="card">Mr. German Santos • <small>Adult</small></div>
+        <div class="card">Ms. Joyce Antoinnette Santos • <small>Adult</small></div>
+        <div class="card">Ms. Alexandra Danielle Santos • <small>Child</small></div>
+        <div class="card"><strong>Alvir Estrella</strong> • <small>Tour Guide</small></div>
+      </div>
+
+      <h2 class="sec-title">Itinerary Overview (Days 1–9)</h2>
+      <div class="overview-item" onclick="showPage(1)"><strong>Day 1 (Jan 28)</strong><small>Arrival Da Nang • My Khe & Pamper • Hoi An Night →</small></div>
+      <div class="overview-item" onclick="showPage(2)"><strong>Day 2 (Jan 29)</strong><small>Ba Na Hills Whole Day • Da Nang Dinner →</small></div>
+      <div class="overview-item" onclick="showPage(3)"><strong>Day 3 (Jan 30)</strong><small>Da Nang Food Crawl • Han Market • Flight to Hanoi →</small></div>
+      <div class="overview-item" onclick="showPage(4)"><strong>Day 4 (Jan 31)</strong><small>Hanoi Old Quarter • Train Street • Egg Coffee →</small></div>
+      <div class="overview-item" onclick="showPage(5)"><strong>Day 5 (Feb 1)</strong><small>Hanoi City Highlights • Mega Grand World →</small></div>
+      <div class="overview-item" onclick="showPage(6)"><strong>Day 6 (Feb 2)</strong><small>VIP Van to Sapa • Check-in Lá Đỏ Homestay →</small></div>
+      <div class="overview-item" onclick="showPage(7)"><strong>Day 7 (Feb 3)</strong><small>Fansipan Peak • Cat Cat Village • Moana →</small></div>
+      <div class="overview-item" onclick="showPage(8)"><strong>Day 8 (Feb 4)</strong><small>Check-out 11AM • VIP Van to Hanoi Airport (HAN) →</small></div>
+      <div class="overview-item" onclick="showPage(9)"><strong>Day 9 (Feb 5)</strong><small>Return Flight HAN → MNL (2:20 AM) →</small></div>
+    </section>
+
+    <!-- DAY 1 -->
+    <section class="page-section" data-page="1">
+      <div class="day-banner">
+        <h2>Day 1 • Jan 28, 2027 (Thu) — Da Nang & Hoi An</h2>
+        <p>Arrival 7:15 AM • Chill / Pamper Day • Hoi An Ancient Town at Night</p>
+      </div>
+      <h2 class="sec-title">Destinations Checklist</h2>
+      <div class="checklist">
+        <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Arrive at Da Nang Airport (7:15 AM)</strong><span class="meta">Transfer to Da Nang Hotel / bag drop</span></span></label>
+        <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>My Khe Beach Chill & Pamper</strong><span class="meta">Massage, nails, hair spa (Recommended!)</span></span></label>
+        <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Hoi An Ancient Town (4:30 PM – Evening)</strong><span class="meta">Lantern boat ride, night market, walking tour</span></span></label>
+      </div>
+      <h2 class="sec-title">Must-Try Food & Cafes</h2>
+      <div class="food-grid">
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1600454309261-3dc9b7597637?w=600&q=80" alt="Cheese Banh Mi">
+          <div class="food-body">
+            <label class="food-check"><input type="checkbox"><span>My Khe Beach Cheese Banh Mi</span></label>
+            <p class="food-desc">Beachfront BBQ/cheese banh mi along Võ Nguyên Giáp.</p>
+            <a class="food-link" href="https://www.tripadvisor.com/Search?q=Banh+Mi+My+Khe+Beach+Da+Nang" target="_blank">View Photos & Reviews →</a>
+          </div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=80" alt="Art Coffee Hoi An">
+          <div class="food-body">
+            <label class="food-check"><input type="checkbox"><span>ART COFFEE HỘI AN</span></label>
+            <p class="food-desc">Egg, Salt & Coconut Coffee (open until ~4–5 PM — visit first!).</p>
+            <a class="food-link" href="https://www.tripadvisor.com/Search?q=Art+Coffee+Hoi+An" target="_blank">View Photos & Reviews →</a>
+          </div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1555126634-323283e090fa?w=600&q=80" alt="Banh Mi Phuong">
+          <div class="food-body">
+            <label class="food-check"><input type="checkbox"><span>Bánh Mì Phượng (Hoi An)</span></label>
+            <p class="food-desc">Anthony Bourdain-famous banh mi in Hoi An.</p>
+            <a class="food-link" href="https://www.tripadvisor.com/Search?q=Banh+Mi+Phuong+Hoi+An" target="_blank">View Photos & Reviews →</a>
+          </div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&q=80" alt="Cao Lau">
+          <div class="food-body">
+            <label class="food-check"><input type="checkbox"><span>Cao Lầu (Original Hoi An Noodles)</span></label>
+            <p class="food-desc">Thick chewy noodles, char siu pork & crispy crackers.</p>
+            <a class="food-link" href="https://www.tripadvisor.com/Search?q=Best+Cao+Lau+Hoi+An" target="_blank">View Photos & Reviews →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 2 -->
+    <section class="page-section" data-page="2">
+      <div class="day-banner">
+        <h2>Day 2 • Jan 29, 2027 (Fri) — Ba Na Hills</h2>
+        <p>Whole Day Tour • Golden Bridge & French Village</p>
+      </div>
+      <h2 class="sec-title">Destinations Checklist</h2>
+      <div class="checklist">
+        <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Sun World Ba Na Hills</strong><span class="meta">Cable car, Golden Bridge, French Village, Fantasy Park</span></span></label>
+        <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Return to Da Nang City</strong><span class="meta">Dinner & riverfront walk</span></span></label>
+      </div>
+      <h2 class="sec-title">Must-Try Food & Cafes</h2>
+      <div class="food-grid">
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1582878836629-29b7ad1cdc43?w=600&q=80" alt="Pho Ba Mai">
+          <div class="food-body">
+            <label class="food-check"><input type="checkbox"><span>Phở Bà Mai (Beef Rib Pho)</span></label>
+            <p class="food-desc">Famous morning spot for giant savory beef rib pho (until 12 PM).</p>
+            <a class="food-link" href="https://www.tripadvisor.com/Search?q=Pho+Ba+Mai+Da+Nang" target="_blank">View Photos & Reviews →</a>
+          </div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80" alt="An Thoi">
+          <div class="food-body">
+            <span class="badge michelin">Michelin Bib Gourmand</span>
+            <label class="food-check"><input type="checkbox"><span>Ăn Thôi (Da Nang)</span></label>
+            <p class="food-desc">114 Bạch Đằng • Walk-in only (10:30 AM – 9:30 PM).</p>
+            <a class="food-link" href="https://guide.michelin.com/en/da-nang-region/da-nang/restaurant/an-thoi" target="_blank">Michelin Guide Photos →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 3 -->
+    <section class="page-section" data-page="3">
+      <div class="day-banner">
+        <h2>Day 3 • Jan 30, 2027 (Sat) — Da Nang → Hanoi</h2>
+        <p>Food Crawl • Pasalubong • VietJet Air VJ516 (8:35 PM)</p>
+      </div>
+      <h2 class="sec-title">Destinations Checklist</h2>
+      <div class="checklist">
+        <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Han Market</strong><span class="meta">Pasalubong, dried mango, cashew, coffee beans</span></span></label>
+        <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Marble Mountains / Lady Buddha (Optional)</strong></span></label>
+        <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Son Tra Marina Cafe (Optional)</strong><span class="meta">Blue & white Santorini aesthetic</span></span></label>
+        <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Flight VJ516: DAD (8:35 PM) → HAN (9:55 PM)</strong><span class="meta">Transfer to Hanoi Hotel</span></span></label>
+      </div>
+      <h2 class="sec-title">Must-Try Food & Cafes</h2>
+      <div class="food-grid">
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1582878836629-29b7ad1cdc43?w=600&q=80" alt="Co Ba Pho Bo">
+          <div class="food-body">
+            <label class="food-check"><input type="checkbox"><span>Cô Ba Phở Bò</span></label>
+            <p class="food-desc">Instagrammable vintage Hoi An-style interior by the Han River.</p>
+            <a class="food-link" href="https://www.tripadvisor.com/Search?q=Co+Ba+Pho+Bo+Da+Nang" target="_blank">View Photos & Reviews →</a>
+          </div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80" alt="Forest98Coffee">
+          <div class="food-body">
+            <label class="food-check"><input type="checkbox"><span>FOREST98COFFEE</span></label>
+            <p class="food-desc">Relaxing tropical garden & koi pond coffee spot.</p>
+            <a class="food-link" href="https://www.tripadvisor.com/Search?q=Forest+Coffee+Da+Nang" target="_blank">View Photos & Reviews →</a>
+          </div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1555126634-323283e090fa?w=600&q=80" alt="2 Ladies Kitchen">
+          <div class="food-body">
+            <label class="food-check"><input type="checkbox"><span>2 Ladies Kitchen</span></label>
+            <p class="food-desc">Customized banh mi checklist order.</p>
+            <a class="food-link" href="https://www.tripadvisor.com/Search?q=2+Ladies+Kitchen+Da+Nang" target="_blank">View Photos & Reviews →</a>
+          </div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&q=80" alt="Com Tam 1940">
+          <div class="food-body">
+            <label class="food-check"><input type="checkbox"><span>Cơm Tấm Ốp Lết 1940</span></label>
+            <p class="food-desc">89 Yên Bái • Classic broken rice spot.</p>
+            <a class="food-link" href="https://www.tripadvisor.com/Search?q=Com+Tam+Op+Let+1940+Da+Nang" target="_blank">View Photos & Reviews →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 4 -->
+    <section class="page-section" data-page="4">
+      <div class="day-banner">
+        <h2>Day 4 • Jan 31, 2027 (Sun) — Hanoi Old Quarter</h2>
+        <p>Walking Tour • Train Street • Heritage Cafes</p>
+      </div>
+      <h2 class="sec-title">Destinations Checklist</h2>
+      <div class="checklist">
+        <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Old Quarter & Hoan Kiem Lake</strong><span class="meta">St. Joseph's Cathedral</span></span></label>
+        <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Hanoi Train Street</strong><span class="meta">Coffee while waiting for the train</span></span></label>
+        <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Night Market (Weekend Walking Street)</strong></span></label>
+      </div>
+      <h2 class="sec-title">Must-Try Food & Cafes</h2>
+      <div class="food-grid">
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1582878836629-29b7ad1cdc43?w=600&q=80" alt="Pho Gia Truyen">
+          <div class="food-body">
+            <label class="food-check"><input type="checkbox"><span>Phở Gia Truyền Bát Đàn / Phở Thìn</span></label>
+            <p class="food-desc">Authentic northern-style Hanoi beef pho.</p>
+            <a class="food-link" href="https://www.tripadvisor.com/Search?q=Pho+Gia+Truyen+Bat+Dan+Hanoi" target="_blank">View Photos & Reviews →</a>
+          </div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=80" alt="Giang Cafe">
+          <div class="food-body">
+            <label class="food-check"><input type="checkbox"><span>Giảng Cafe / Cafe Phố Cổ</span></label>
+            <p class="food-desc">Original Hanoi Egg Coffee.</p>
+            <a class="food-link" href="https://www.tripadvisor.com/Search?q=Cafe+Giang+Hanoi" target="_blank">View Photos & Reviews →</a>
+          </div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1555126634-323283e090fa?w=600&q=80" alt="Banh Mi 25">
+          <div class="food-body">
+            <label class="food-check"><input type="checkbox"><span>Bánh Mì 25</span></label>
+            <p class="food-desc">Top-rated banh mi spot in Old Quarter.</p>
+            <a class="food-link" href="https://www.tripadvisor.com/Search?q=Banh+Mi+25+Hanoi" target="_blank">View Photos & Reviews →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 5 -->
+    <section class="page-section" data-page="5">
+      <div class="day-banner">
+        <h2>Day 5 • Feb 1, 2027 (Mon) — Hanoi City Highlights</h2>
+        <p>Sightseeing • Famous Bun Cha • Sticky Rice</p>
+      </div>
+      <h2 class="sec-title">Destinations Checklist</h2>
+      <div class="checklist">
+        <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Ho Chi Minh Mausoleum & One Pillar Pagoda</strong></span></label>
+        <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Mega Grand World Hanoi (Optional)</strong><span class="meta">Little Venice / photo spots</span></span></label>
+      </div>
+      <h2 class="sec-title">Must-Try Food & Cafes</h2>
+      <div class="food-grid">
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&q=80" alt="Bun Cha">
+          <div class="food-body">
+            <label class="food-check"><input type="checkbox"><span>Bún Chả Hương Liên</span></label>
+            <p class="food-desc">Famous Obama bun cha spot in Hanoi.</p>
+            <a class="food-link" href="https://www.tripadvisor.com/Search?q=Bun+Cha+Huong+Lien+Hanoi" target="_blank">View Photos & Reviews →</a>
+          </div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&q=80" alt="Xoi Yen">
+          <div class="food-body">
+            <label class="food-check"><input type="checkbox"><span>Xôi Yến</span></label>
+            <p class="food-desc">Savory Vietnamese sticky rice.</p>
+            <a class="food-link" href="https://www.tripadvisor.com/Search?q=Xoi+Yen+Hanoi" target="_blank">View Photos & Reviews →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 6 -->
+    <section class="page-section" data-page="6">
+      <div class="day-banner">
+        <h2>Day 6 • Feb 2, 2027 (Tue) — Travel to Sapa</h2>
+        <p>VIP Limousine Van • Check-in Lá Đỏ Homestay (2:00 PM)</p>
+      </div>
+      <h2 class="sec-title">Destinations Checklist</h2>
+      <div class="checklist">
+        <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>VIP Limousine Van: Hanoi → Sapa</strong><span class="meta">~5–6 hrs scenic drive</span></span></label>
+        <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Check-in: Lá Đỏ Homestay (2:00 PM)</strong><span class="meta">31 Hoàng Liên, Sapa</span></span></label>
+        <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Sapa Town & Sun Plaza Chill</strong></span></label>
+      </div>
+      <h2 class="sec-title">Must-Try Food & Cafes</h2>
+      <div class="food-grid">
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80" alt="Salmon Hotpot">
+          <div class="food-body">
+            <label class="food-check"><input type="checkbox"><span>Sapa Salmon / Sturgeon Hotpot</span></label>
+            <p class="food-desc">Must-try warm dinner for Sapa's chilly weather.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 7 -->
+    <section class="page-section" data-page="7">
+      <div class="day-banner">
+        <h2>Day 7 • Feb 3, 2027 (Wed) — Sapa Highlights</h2>
+        <p>Fansipan • Cat Cat Village • Moana</p>
+      </div>
+      <h2 class="sec-title">Destinations Checklist</h2>
+      <div class="checklist">
+        <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Fansipan Legend Cable Car & Peak</strong></span></label>
+        <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Cat Cat Village</strong></span></label>
+        <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Moana Sapa</strong><span class="meta">Scenic photo spots</span></span></label>
+      </div>
+      <h2 class="sec-title">Must-Try Food & Cafes</h2>
+      <div class="food-grid">
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80" alt="Sapa Cafe">
+          <div class="food-body">
+            <label class="food-check"><input type="checkbox"><span>Mountain-View Cafe Hop (Lá Đỏ / Viettrekking)</span></label>
+            <p class="food-desc">Coffee with overlooking valley & cloud views.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 8 -->
+    <section class="page-section" data-page="8">
+      <div class="day-banner">
+        <h2>Day 8 • Feb 4, 2027 (Thu) — Sapa → Hanoi Airport (HAN)</h2>
+        <p>Check-out 11:00 AM • VIP Limousine Van Departure Options</p>
+      </div>
+      <h2 class="sec-title">Destinations & Van Departure Checklist</h2>
+      <div class="checklist">
+        <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Check-out: Lá Đỏ Homestay (11:00 AM)</strong><span class="meta">Store bags in VIP limousine van</span></span></label>
+        <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Option 1 (Safe & Relaxed): 1:00–1:30 PM alis</strong><span class="meta">ETA HAN: 7:00–8:00 PM (biggest buffer)</span></span></label>
+        <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Option 2 (Sakto Lang): 2:30–3:00 PM alis</strong><span class="meta">ETA HAN: 8:30–9:30 PM (time for lunch/cafe hop)</span></span></label>
+        <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Option 3 (Late): 4:00 PM alis</strong><span class="meta">ETA HAN: 10:00–10:30 PM (thin buffer)</span></span></label>
+      </div>
+    </section>
+
+    <!-- DAY 9 -->
+    <section class="page-section" data-page="9">
+      <div class="day-banner">
+        <h2>Day 9 • Feb 5, 2027 (Fri) — Return to Manila</h2>
+        <p>Cebu Pacific 5J 747 • Ref: INCIQN</p>
+      </div>
+      <div class="checklist">
+        <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Check-in Counter Opens (~11:20 PM Feb 4) / Closes 1:20 AM</strong></span></label>
+        <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Depart HAN (Noi Bai T2) — 2:20 AM</strong></span></label>
+        <label class="check-row"><input type="checkbox" onchange="toggleDone(this)"><span class="label-text"><strong>Arrive MNL (NAIA T3) — 6:55 AM</strong></span></label>
+      </div>
+    </section>
+
+    <!-- Bottom Left/Right Arrows -->
+    <div class="bottom-nav">
+      <button class="btn" id="prevBot" onclick="stepPage(-1)">← Previous</button>
+      <button class="btn btn-primary" id="nextBot" onclick="stepPage(1)">Next →</button>
+    </div>
+  </main>
+
+  <script>
+    let currentPage = 0;
+    const totalPages = 9;
+
+    function showPage(n) {
+      currentPage = Math.max(0, Math.min(totalPages, n));
+      document.querySelectorAll('.page-section').forEach(el => {
+        el.classList.toggle('active', Number(el.dataset.page) === currentPage);
+      });
+      document.querySelectorAll('.tab-btn').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === currentPage);
+      });
+      document.getElementById('prevTop').disabled = currentPage === 0;
+      document.getElementById('prevBot').disabled = currentPage === 0;
+      document.getElementById('nextTop').disabled = currentPage === totalPages;
+      document.getElementById('nextBot').disabled = currentPage === totalPages;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function stepPage(delta) {
+      showPage(currentPage + delta);
+    }
+
+    function toggleDrawer() {
+      document.getElementById('drawer').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('open');
+    }
+
+    function toggleDone(cb) {
+      cb.closest('.check-row').classList.toggle('done', cb.checked);
+    }
+
+    showPage(0);
+  </script>
+</body>
+</html>
